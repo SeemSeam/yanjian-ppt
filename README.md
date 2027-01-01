@@ -2,7 +2,7 @@
 
 **把论文讲清楚，做成可编辑的中文学术报告。**
 
-研简是面向 OMP 的技能，不是独立的 PPT 生成器。它把论文证据、听众需要弄懂的问题和讲者备注连起来，适合组会、论文分享与答辩预演。
+研简是一套中文学术报告 Skill，适合组会、论文分享与答辩预演。它从听众需要理解的问题出发，用直观图解、可复算的例子和有出处的数据讲清论文。正文保留关键推理，讲解细节放进演讲者备注，少用套话和装饰。
 
 [快速开始](#快速开始) · [示例 PPTX](examples/deepoly/deepoly-zh.pptx) · [完整 PDF](examples/deepoly/deepoly-zh.pdf) · [逐页讲稿](examples/deepoly/逐页讲稿.md)
 
@@ -29,21 +29,21 @@
 
 ## 快速开始
 
-在已下载的仓库根目录运行。升级自 `academic-pptx-zh` 时，先按[迁移步骤](docs/使用指南.md)移出旧目录，避免同时触发两个版本。
+下载仓库，保留 [skills/yanjian-ppt](skills/yanjian-ppt/) 整个目录。根据使用环境任选一种方式：
 
-```sh
-agent_dir="${PI_CODING_AGENT_DIR:-$HOME/.omp/agent}"
-mkdir -p "$agent_dir/skills"
-test ! -e "$agent_dir/skills/yanjian-ppt" && test ! -L "$agent_dir/skills/yanjian-ppt" &&
-  cp -R skills/yanjian-ppt "$agent_dir/skills/yanjian-ppt"
-omp render-system --no-project --no-rules | grep -F -- '- yanjian-ppt:'
+- **支持 Skill 的工具**：将整个目录导入工具的技能库，按名称调用 `yanjian-ppt`。
+- **能读取项目文件的助手**：在仓库根目录打开会话，请它先读 [SKILL.md](skills/yanjian-ppt/SKILL.md)，再按相对路径读取所需规范和母版。
+
+把论文放在工作区，直接发送以下要求：
+
+```text
+使用 yanjian-ppt，根据 paper.pdf 制作一份 20 分钟中文组会报告。
+听众是同方向研究生，尚未读过这篇论文。先检查背景、方法和实验之间的衔接。
+用一幅图或一个可手算的例子讲清核心方法，区分论文结论和教学示例。
+交付可编辑 PPTX、PDF、逐页讲稿和来源清单。
 ```
 
-从材料目录开启 OMP，把文件名替换成你的材料：
-
-```sh
-omp '使用 yanjian-ppt。根据本目录的 paper.pdf，为未读原文的同方向研究生做 20 分钟中文组会报告。先审大纲：每节要回答什么、证据在哪；然后交付可编辑 PPTX、PDF、逐页讲稿和来源定位。'
-```
+生成文件需要可创建和编辑 PPTX 的工具；检查最终版面还需要能渲染幻灯片。详见[使用指南](docs/使用指南.md)。
 
 - **生成**：提供论文或获准使用的原始材料，说明听众、时长、重点和目标查看器。没有依据的结论单列为待核项。
 - **局部修改**：给现有 PPTX、页码、修改范围和不能改动的内容；输出新副本，并核对备注、跳转与未授权页面。
