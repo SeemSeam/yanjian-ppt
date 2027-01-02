@@ -4,6 +4,8 @@
 
 研简是一套中文学术报告 Skill，适合组会、论文分享与答辩预演。它从听众需要理解的问题出发，用直观图解、可复算的例子和有出处的数据讲清论文。正文保留关键推理，讲解细节放进演讲者备注，少用套话和装饰。
 
+v0.13.0 按页决定是否保留标题。背景、核心机制、理论和算法页用简短页首说明交代对象、条件和关系，使读者不听报告也能理解图式；算例、结果、目录和转场不例行套用导语。独立公式由同一份 LaTeX 源生成两种 PPTX 对象：放映用透明裁边图，编辑用结构化 Office 数学对象。
+
 [快速开始](#快速开始) · [示例 PPTX](examples/deepoly/deepoly-zh.pptx) · [完整 PDF](examples/deepoly/deepoly-zh.pdf) · [逐页讲稿](examples/deepoly/逐页讲稿.md)
 
 [![DeePoly 第 07 页：用两张同尺度曲线图和配点公式解释训练后如何重配输出系数](examples/deepoly/previews/slide-07.png)](examples/deepoly/previews/slide-07.png)
@@ -23,9 +25,9 @@
 </tr>
 </table>
 
-32 页示例取材于 Li Liu、Yijun Dai、Heng Yong 的预印本 [*DeePoly: A Hybrid Trial-Space Method for Function Approximation and PDEs*（2026-07-25）](examples/deepoly/来源.md)。图组是新版 PDF 的实际页面，非重绘宣传图。
+32 页示例取材于 Li Liu、Yijun Dai、Heng Yong 的预印本 [*DeePoly: A Hybrid Trial-Space Method for Function Approximation and PDEs*（2026-07-25）](examples/deepoly/来源.md)。五张预览直接从同版 PDF 导出，未另行重绘。
 
-[兼容主版](examples/deepoly/deepoly-zh.pptx) · [公式编辑版](examples/deepoly/deepoly-zh-editable.pptx) · [图表与数据出处](examples/deepoly/来源.md) · [可选黑白母版](skills/yanjian-ppt/assets/yanjian.potx)
+[公式编辑版](examples/deepoly/deepoly-zh-editable.pptx) · [逐式源码与定位](examples/deepoly/公式清单.tsv) · [可编译 TeX](examples/deepoly/公式排版.tex) · [图表与数据出处](examples/deepoly/来源.md) · [可选黑白母版](skills/yanjian-ppt/assets/yanjian.potx)
 
 ## 快速开始
 
@@ -51,8 +53,8 @@
 
 ## 可编辑范围与字体
 
-示例的文字、表格、形状、原生导航和演讲者备注可继续编辑；论文原图是图像。兼容版的公式为可编辑文本和上下标，公式编辑版另含 42 个结构化 OMML 公式及其文本回退。PDF 固定外观，不能代替 PPTX 编辑。
+两版的正文、表格、自绘图示、内部导航和演讲者备注均保持 PowerPoint 原生对象；论文原图仍是图像。放映版每条独立公式为一张可单独移动的透明裁边 LaTeX 图，附替代文字，不能在该对象内改数学结构。公式编辑版对应对象为结构化 OMML（如分式、求和与上下标），另带同源图作为兼容回退；是否能双击编辑取决于查看器。改式后应从同一 TeX 源重导两个分支，避免放映图陈旧。PDF 固定外观，不用于编辑。
 
-母版和示例 PPTX 默认请求中文黑体 **SimHei**、英文与数字 **Times New Roman**。示例 PDF 和预览来自缺少这两种字体的机器：`pdffonts` 查见 **Noto Sans CJK SC**、**Liberation Serif**，以及渲染器另选的 **Noto Serif、Nimbus Roman、Noto Sans**。仓库不附字体安装文件；PDF 只包含放映所需的开源字体子集。不同查看器可能换行或触发其他公式分支，放映前请在目标设备重查。编辑需能处理 PPTX 的工具，导出与验收另需可用的渲染器（示例用 LibreOffice 与 Poppler）。
+母版和两版 PPTX 的普通文字默认请求中文黑体 **SimHei**、英文与数字 **Times New Roman**；公式采用数学专用字形。仓库不附商业字体；示例 PDF 和五张预览在本地用 LibreOffice 与 Poppler 从放映版导出，普通文字有开源替代字体。PowerPoint、WPS 和现场设备的字体、回退与编辑能力不一，放映前请在目标设备重查。
 
 [使用指南](docs/使用指南.md) · [设计原理](docs/设计原理.md) · [技能入口与内核清单](skills/yanjian-ppt/SKILL.md)
